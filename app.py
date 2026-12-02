@@ -6,8 +6,7 @@ import random
 # PAGE CONFIGURATION
 # --------------------------------------------------
 st.set_page_config(
-    # page_title="Math Worksheet Generator",
-    page_title = "Vinali chikku mumma uke ala cheyaddu",
+    page_title="Math Worksheet Generator",
     page_icon="🧮",
     layout="wide"
 )
@@ -70,43 +69,13 @@ st.markdown("""
 # --------------------------------------------------
 # APPLICATION HEADER
 # --------------------------------------------------
-# st.markdown(
-#     '<div class="main-title">🧮 Math Worksheet Generator</div>',
-#     unsafe_allow_html=True
-# )
 st.markdown(
-    '<div class="main-title">🧮 Love You Chikku </div>',
+    '<div class="main-title">🧮 Math Worksheet Generator</div>',
     unsafe_allow_html=True
 )
 
-st.markdown("""
-<style>
-.heartbeat {
-    display: inline-block;
-    font-size: 35px;
-    animation: heartbeat 1s infinite;
-}
-
-@keyframes heartbeat {
-    0%   { transform: scale(1); }
-    25%  { transform: scale(1.3); }
-    40%  { transform: scale(1); }
-    60%  { transform: scale(1.3); }
-    100% { transform: scale(1); }
-}
-</style>
-
-<div style="text-align:center;">
-    <span class="heartbeat">❤️</span>
-</div>
-""", unsafe_allow_html=True)
-
-# st.markdown(
-#     '<div class="sub-title">Create unlimited arithmetic practice worksheets</div>',
-#     unsafe_allow_html=True
-# )
 st.markdown(
-    '<div class="sub-title">iii message chupiddam  ane laptop hide chesina  but  nv  ardam  chesukole 😔 😞 😕 😟 😩 😪 😶 😑 😒 🥱 </div>',
+    '<div class="sub-title">Create unlimited arithmetic practice worksheets</div>',
     unsafe_allow_html=True
 )
 st.divider()
