@@ -106,7 +106,7 @@ st.markdown("""
 #     unsafe_allow_html=True
 # )
 st.markdown(
-    '<div class="sub-title">iii message chupiddam ane laptop hide chesina but nv ardam chesukole. 😔 😞 😕 😟 😩 😪 😶 😑 😒 🥱 </div>',
+    '<div class="sub-title">iii message chupiddam ane laptop hide chesina but nv ardam chesukole.     😔 😞 😕 😟 😩 😪 😶 😑 😒 🥱 </div>',
     unsafe_allow_html=True
 )
 st.divider()
