@@ -6,8 +6,8 @@ import random
 # PAGE CONFIGURATION
 # --------------------------------------------------
 st.set_page_config(
-    page_title="Math Worksheet Generator",
-    page_title = "Vinali chikku mumma uke ala cheyaddu"
+    # page_title="Math Worksheet Generator",
+    page_title = "Vinali chikku mumma uke ala cheyaddu",
     page_icon="🧮",
     layout="wide"
 )
