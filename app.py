@@ -549,7 +549,7 @@ if st.session_state.get("generated", False):
                     #         unsafe_allow_html=True
                     #     )
 
-        st.divider()
+            st.divider()
 
     st.caption(
         "💡 Tip: Keep answers hidden while students are solving "
