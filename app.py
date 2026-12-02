@@ -389,18 +389,33 @@ questions_per_row = st.sidebar.select_slider(
 
 # --------------------------------------------------
 # MAIN PAGE CONTROLS
-# --------------------------------------------------
-col1, col2 = st.columns([3, 1])
+# # --------------------------------------------------
 
-with col1:
-    st.markdown("### 📝 Your Worksheet")
+# col1, col2 = st.columns([3, 1])
 
-with col2:
-    show_answers = st.toggle(
-        "👁️ Show Answers",
-        value=False
-    )
+# with col1:
+#     st.markdown("### 📝 Your Worksheet")
 
+# with col2:
+#     show_answers = st.toggle(
+#         "👁️ Show Answers",
+#         value=False
+#     )
+
+st.markdown("### 📝 Your Worksheet")
+
+if "show_answers" not in st.session_state:
+    st.session_state.show_answers = False
+
+if st.button(
+    "🙈 Hide Answers" if st.session_state.show_answers
+    else "👁️ Show Answers",
+    use_container_width=True,
+    type="primary"
+):
+    st.session_state.show_answers = not st.session_state.show_answers
+
+show_answers = st.session_state.show_answers
 
 # --------------------------------------------------
 # GENERATE BUTTON
