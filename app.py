@@ -404,31 +404,18 @@ questions_per_row = st.sidebar.select_slider(
 
 st.markdown("### 📝 Your Worksheet")
 
-st.markdown("#### Answer Visibility")
+if "show_answers" not in st.session_state:
+    st.session_state.show_answers = False
 
-show_answers = st.checkbox(
-    "Show Answers to Students",
-    value=st.session_state.get("show_answers", False),
-    key="show_answers",
-    help="Check to reveal answers. Uncheck to hide them."
-)
+if st.button(
+    "🙈 Hide Answers" if st.session_state.show_answers
+    else "👁️ Show Answers",
+    use_container_width=True,
+    type="primary"
+):
+    st.session_state.show_answers = not st.session_state.show_answers
 
-st.divider()
-
-# st.markdown("### 📝 Your Worksheet")
-
-# if "show_answers" not in st.session_state:
-#     st.session_state.show_answers = False
-
-# if st.button(
-#     "🙈 Hide Answers" if st.session_state.show_answers
-#     else "👁️ Show Answers",
-#     use_container_width=True,
-#     type="primary"
-# ):
-#     st.session_state.show_answers = not st.session_state.show_answers
-
-# show_answers = st.session_state.show_answers
+show_answers = st.session_state.show_answers
 
 # --------------------------------------------------
 # GENERATE BUTTON
@@ -500,54 +487,31 @@ if st.session_state.get("generated", False):
                         f'{item["number"]}) '
                         f'{item["question"]} = '
                     )
-                    if show_answers:
                     
+                    if show_answers:
+
                         st.markdown(
-                            f"""
+                            f'''
                             <div class="question-card">
                                 {question_text}
                                 <span class="answer">
                                     {item["answer"]}
                                 </span>
                             </div>
-                            """,
+                            ''',
                             unsafe_allow_html=True
                         )
-                    
+
                     else:
-                    
+
                         st.markdown(
-                            f"""
+                            f'''
                             <div class="question-card">
                                 {question_text}
                             </div>
-                            """,
+                            ''',
                             unsafe_allow_html=True
                         )
-                    # if show_answers:
-
-                    #     st.markdown(
-                    #         f'''
-                    #         <div class="question-card">
-                    #             {question_text}
-                    #             <span class="answer">
-                    #                 {item["answer"]}
-                    #             </span>
-                    #         </div>
-                    #         ''',
-                    #         unsafe_allow_html=True
-                    #     )
-
-                    # else:
-
-                    #     st.markdown(
-                    #         f'''
-                    #         <div class="question-card">
-                    #             {question_text}
-                    #         </div>
-                    #         ''',
-                    #         unsafe_allow_html=True
-                    #     )
 
         st.divider()
 
