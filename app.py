@@ -386,7 +386,8 @@ questions_per_row = st.sidebar.select_slider(
     value=3
 )
 
-
+def toggle_answers():
+    st.session_state.show_answers = not st.session_state.show_answers
 # --------------------------------------------------
 # MAIN PAGE CONTROLS
 # # --------------------------------------------------
@@ -402,18 +403,17 @@ questions_per_row = st.sidebar.select_slider(
 #         value=False
 #     )
 
-st.markdown("### 📝 Your Worksheet")
-
 if "show_answers" not in st.session_state:
     st.session_state.show_answers = False
-
-if st.button(
+st.markdown("### 📝 Your Worksheet")
+st.button(
     "🙈 Hide Answers" if st.session_state.show_answers
     else "👁️ Show Answers",
+    key="answer_toggle",
+    on_click=toggle_answers,
     use_container_width=True,
     type="primary"
-):
-    st.session_state.show_answers = not st.session_state.show_answers
+)
 
 show_answers = st.session_state.show_answers
 
